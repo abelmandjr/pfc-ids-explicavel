@@ -1,0 +1,40 @@
+# Protótipo: API (FastAPI) + painel do analista (Streamlit).
+#   docker compose up --build        → API em http://localhost:8000/docs, painel em http://localhost:8501
+# Pré-requisito: models/ com os artefactos (correr antes app/preparar_modelos.py).
+# Variante de atributos: PFC_VARIANTE=completo | estaveis_13 | estaveis_10  (ex.: PFC_VARIANTE=estaveis_13 docker compose up)
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    command: uvicorn app.api:app --host 0.0.0.0 --port 8000
+    environment:
+      PFC_VARIANTE: ${PFC_VARIANTE:-completo}
+      PFC_BD: /pfc/app/dados/alertas.db
+    volumes:
+      - ./models:/pfc/models:ro
+      - ./app/dados:/pfc/app/dados
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8000/saude"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  painel:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    command: streamlit run app/painel.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    environment:
+      PFC_API_URL: http://api:8000
+    volumes:
+      - ./models:/pfc/models:ro
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy

@@ -1,0 +1,3 @@
+# Ferramentas de desenvolvimento: capturas de ecrã do painel (app/capturas.py) e limpeza dos notebooks no git
+playwright==1.63.0
+nbstripout==0.9.1

@@ -1,0 +1,9 @@
+*.ipynb filter=nbstripout
+*.zpln filter=nbstripout
+*.ipynb diff=ipynb
+*.sh text eol=lf
+
+# extrator/: sempre LF (cópia para o gateway com git archive; sha256 do congelamento iguais em qualquer sistema)
+extrator/**/*.py text eol=lf
+extrator/**/*.sh text eol=lf
+extrator/**/*.csv text eol=lf

@@ -1,0 +1,49 @@
+# ---------------------------------------------------------------- ambiente
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------- dados (nunca publicados)
+# conjuntos públicos: obter na página oficial da Universidade de Queensland (ver README)
+data/
+dowloads/
+*.zip
+*.pcap
+*.pcapng
+captura*/
+fluxos*.csv
+
+# ---------------------------------------------------------------- modelos e artefactos binários
+models/
+results/cache/
+*.joblib
+*.parquet
+*.npy
+*.npz
+
+# ---------------------------------------------------------------- protótipo: base de dados dos alertas
+app/dados/
+app/*.db
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# ---------------------------------------------------------------- segredos (chave Crypto-PAn, etc.)
+.env
+.env.*
+*.env
+*.key
+*.pem
+*cryptopan*key*
+
+# ---------------------------------------------------------------- relatório
+*.docx
+*.pdf
+
+# ---------------------------------------------------------------- outros
+*.log
+
+# validação do extractor: só relatórios; os fluxos extraídos nunca entram
+results/validacao_extractor/*fluxos*

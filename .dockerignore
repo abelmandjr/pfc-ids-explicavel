@@ -1,0 +1,9 @@
+.venv/
+data/
+dowloads/
+results/
+notebooks/
+models/
+app/dados/
+**/__pycache__/
+*.log

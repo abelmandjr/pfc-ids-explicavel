@@ -1,0 +1,18 @@
+# Configuração do protótipo. Pode ser sobreposta por variáveis de ambiente (entre parênteses).
+
+[modelo]
+# Variante de atributos do XGBoost treinado no conjunto combinado (PFC_VARIANTE):
+#   "completo"    — 39 atributos (por defeito; modelo B_COMB_XGB)
+#   "estaveis_13" — 13 atributos estáveis SHAP (hipótese H2)
+#   "estaveis_10" — 10 atributos estáveis, sem TTL nem porta de destino
+variante = "completo"
+# Número de atributos devolvidos em cada explicação
+top_atributos = 5
+
+[armazenamento]
+# Base de dados SQLite dos alertas (PFC_BD)
+bd = "app/dados/alertas.db"
+
+[painel]
+# Endereço da API usado pelo painel (PFC_API_URL)
+api_url = "http://127.0.0.1:8000"
